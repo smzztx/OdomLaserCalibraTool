@@ -8,7 +8,7 @@ cSolver::cSolver()
 
 }
 
-void cSolver::calib(std::vector<cSynchronizer::sync_data> &calib_data, int outliers_iterations)
+bool cSolver::calib(std::vector<cSynchronizer::sync_data> &calib_data, int outliers_iterations)
 {
   std::vector<cSynchronizer::sync_data> calib_history[outliers_iterations + 1];
   calib_result res;
@@ -21,7 +21,7 @@ void cSolver::calib(std::vector<cSynchronizer::sync_data> &calib_data, int outli
     if (!solve(calib_data, 0, 75, res))
     {
       std::cout << colouredString("Failed calibration.", RED, BOLD) << std::endl;
-      continue;
+      return false;
     }
     else
     {
@@ -122,7 +122,7 @@ void cSolver::calib(std::vector<cSynchronizer::sync_data> &calib_data, int outli
   std::cout << "Uncertainty LiDAR-odom-y : "<< 1000 * sqrt(state_cov(4,4)) <<" mm \n";
   std::cout << "Uncertainty LiDAR-odom-yaw : "<< rad2deg( sqrt(state_cov(5,5)) )<<" deg \n";
 
-  return;
+  return true;
 }
 
 bool cSolver::solve(const std::vector<cSynchronizer::sync_data> &calib_data,
