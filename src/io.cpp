@@ -68,9 +68,16 @@ void appendOdometry(const Odometry &odom, std::vector<messageIO::odometerData> &
 {
   messageIO::odometerData item;
   item.timestamp = timestampFromHeader(odom.header);
-  const double left_radius = 0.85;
-  const double right_radius = 0.85;
+  const double left_radius = 0.085;
+  const double right_radius = 0.085;
   const double wheel_base = 0.3741;
+  static bool printed_robot_params = false;
+  if (!printed_robot_params) {
+    std::cout << "left_radius: " << left_radius << std::endl;
+    std::cout << "right_radius: " << right_radius << std::endl;
+    std::cout << "wheel_base: " << wheel_base << std::endl;
+    printed_robot_params = true;
+  }
   const double velocity = odom.twist.twist.linear.x;
   const double angular_velocity = odom.twist.twist.angular.z;
   item.v_l = (velocity / left_radius) - ((angular_velocity * wheel_base) / (2 * left_radius));

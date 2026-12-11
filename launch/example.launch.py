@@ -7,7 +7,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('file_path', default_value='/home/tx/'),
-        DeclareLaunchArgument('bagname', default_value='rosbag2_2026_11_03-10_42_18'),
+        DeclareLaunchArgument('bagname', default_value='rosbag2_2026_11_03-11_36_46'),
         DeclareLaunchArgument('laser_topic', default_value='scan1'),
         DeclareLaunchArgument('odom_topic', default_value='odom'),
         Node(

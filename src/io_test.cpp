@@ -17,6 +17,11 @@ cSolver cSolve;
 
 int main(int argc, char **argv)
 {
+  std::cout << "argc: " << argc << std::endl;
+  for (int i = 0; i < argc; ++i) {
+    std::cout << "argv[" << i << "]: " << (argv[i] != nullptr ? argv[i] : "") << std::endl;
+  }
+
 #ifdef LASER_ODOM_CALIBRATION_ROS2
   rclcpp::init(argc, argv);
   const rclcpp::Node::SharedPtr node = rclcpp::Node::make_shared("calib_io");
@@ -35,6 +40,11 @@ int main(int argc, char **argv)
   ros::param::get("~laser_topic", laser_topic);
   ros::param::get("~odom_topic", odom_topic);
 #endif
+
+  std::cout << "file_path: " << file_path << std::endl;
+  std::cout << "bagname: " << bagname << std::endl;
+  std::cout << "laser_topic: " << laser_topic << std::endl;
+  std::cout << "odom_topic: " << odom_topic << std::endl;
 
 #ifdef LASER_ODOM_CALIBRATION_ROS2
   std::string path_prefix = file_path;
